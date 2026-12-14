@@ -134,8 +134,11 @@ def process_lines(
                         lines_dest = out_dir / f"{stem}.lines"
 
                     svg_text = apply_style(
-                        client, current_style, str(tmp_path),
-                        relative=relative_style, style_mode=style_mode,
+                        client,
+                        current_style,
+                        str(tmp_path),
+                        relative=relative_style,
+                        style_mode=style_mode,
                         save_lines_to=str(lines_dest) if lines_dest is not None else None,
                     )
                     width, height = estimate_svg_dimensions(svg_text)

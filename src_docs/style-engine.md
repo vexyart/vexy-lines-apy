@@ -33,24 +33,24 @@ The returned `Style` is a deep copy, so modifying it does not affect the parsed 
 
 ### What's inside a Style
 
-| Field | Type | Source |
-|-------|------|--------|
-| `groups` | `list[GroupInfo \| LayerInfo]` | Deep copy of the document's fill tree |
-| `props` | `DocumentProps` | Canvas dimensions (mm), DPI, thickness/interval ranges |
-| `source_path` | `str \| None` | Path of the `.lines` file |
-| `source_image_size` | `tuple[int, int] \| None` | Pixel dimensions of the embedded source image (requires Pillow) |
+| Field               | Type                           | Source                                                          |
+| ------------------- | ------------------------------ | --------------------------------------------------------------- |
+| `groups`            | `list[GroupInfo \| LayerInfo]` | Deep copy of the document's fill tree                           |
+| `props`             | `DocumentProps`                | Canvas dimensions (mm), DPI, thickness/interval ranges          |
+| `source_path`       | `str \| None`                  | Path of the `.lines` file                                       |
+| `source_image_size` | `tuple[int, int] \| None`      | Pixel dimensions of the embedded source image (requires Pillow) |
 
 `DocumentProps` fields:
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `width_mm` | `float` | Canvas width in millimetres |
-| `height_mm` | `float` | Canvas height in millimetres |
-| `dpi` | `int` | Document resolution (default 300) |
+| Field           | Type    | Description                           |
+| --------------- | ------- | ------------------------------------- |
+| `width_mm`      | `float` | Canvas width in millimetres           |
+| `height_mm`     | `float` | Canvas height in millimetres          |
+| `dpi`           | `int`   | Document resolution (default 300)     |
 | `thickness_min` | `float` | Minimum allowed stroke thickness (mm) |
 | `thickness_max` | `float` | Maximum allowed stroke thickness (mm) |
-| `interval_min` | `float` | Minimum allowed line spacing (mm) |
-| `interval_max` | `float` | Maximum allowed line spacing (mm) |
+| `interval_min`  | `float` | Minimum allowed line spacing (mm)     |
+| `interval_max`  | `float` | Maximum allowed line spacing (mm)     |
 
 ### Edge case: no embedded source image
 
@@ -78,27 +78,27 @@ with open("result.svg", "w") as f:
 
 The `style_mode` parameter controls how the style is transferred:
 
-| Mode | Strategy | Speed | Fidelity |
-|------|----------|-------|----------|
-| `"fast"` | Copy the original `.lines` file, swap the source image at the XML level, open in app | Fastest | Lossless -- all fills preserved exactly |
-| `"slow"` | Create a new document via MCP, replicate the tree with `add_group`/`add_layer`/`add_fill`/`set_fill_params` | Slower | Good -- but some params (like `thick_gap`) have no MCP equivalent |
-| `"auto"` | Use `"fast"` if source and target images have identical pixel dimensions; otherwise `"slow"` | Varies | Best available |
+| Mode     | Strategy                                                                                                    | Speed   | Fidelity                                                          |
+| -------- | ----------------------------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------- |
+| `"fast"` | Copy the original `.lines` file, swap the source image at the XML level, open in app                        | Fastest | Lossless -- all fills preserved exactly                           |
+| `"slow"` | Create a new document via MCP, replicate the tree with `add_group`/`add_layer`/`add_fill`/`set_fill_params` | Slower  | Good -- but some params (like `thick_gap`) have no MCP equivalent |
+| `"auto"` | Use `"fast"` if source and target images have identical pixel dimensions; otherwise `"slow"`                | Varies  | Best available                                                    |
 
 **Fast mode internals:**
 
 1. Copies the original `.lines` file to a temp location.
-2. Calls `vexy_lines.editor.replace_source_image()` to swap the embedded source image at the XML level.
-3. If the target image has different dimensions, resizes it to match the original (downscale if larger, pad with white if smaller).
-4. Opens the modified `.lines` in the app via `open_document`.
-5. Renders and exports SVG.
+1. Calls `vexy_lines.editor.replace_source_image()` to swap the embedded source image at the XML level.
+1. If the target image has different dimensions, resizes it to match the original (downscale if larger, pad with white if smaller).
+1. Opens the modified `.lines` in the app via `open_document`.
+1. Renders and exports SVG.
 
 **Slow mode internals:**
 
 1. Creates a new document with `new_document(source_image=..., dpi=...)`.
-2. Walks the style tree and calls `add_group`, `add_layer`, `add_fill` for each node.
-3. For each fill, converts parser parameters to MCP parameters (name mapping + unit conversion), then calls `set_fill_params`.
-4. Renders with `render(timeout=render_timeout)`.
-5. Exports SVG with `svg()`.
+1. Walks the style tree and calls `add_group`, `add_layer`, `add_fill` for each node.
+1. For each fill, converts parser parameters to MCP parameters (name mapping + unit conversion), then calls `set_fill_params`.
+1. Renders with `render(timeout=render_timeout)`.
+1. Exports SVG with `svg()`.
 
 **Fallback behaviour:**
 
@@ -109,16 +109,16 @@ The `style_mode` parameter controls how the style is transferred:
 
 The `.lines` XML stores fill parameters in physical units (mm, points). The MCP server expects pixels and converts internally. The style engine handles this translation:
 
-| Parser field | MCP name | XML unit | Conversion to pixels |
-|-------------|----------|----------|---------------------|
-| `interval` | `interval` | points | `value * (source_dpi / 72.0)` |
-| `multiplier` | `thickness` | mm | `value * (source_dpi / 25.4)` |
-| `thickness_min` | `thickness_min` | mm | `value * (source_dpi / 25.4)` |
-| `dispersion` | `dispersion` | points | `value * (source_dpi / 72.0)` |
-| `angle` | `angle` | degrees | No conversion |
-| `smoothness` | `contrast` | unitless | No conversion |
-| `uplimit` | `break_up` | 0--255 | No conversion |
-| `downlimit` | `break_down` | 0--255 | No conversion |
+| Parser field    | MCP name        | XML unit | Conversion to pixels          |
+| --------------- | --------------- | -------- | ----------------------------- |
+| `interval`      | `interval`      | points   | `value * (source_dpi / 72.0)` |
+| `multiplier`    | `thickness`     | mm       | `value * (source_dpi / 25.4)` |
+| `thickness_min` | `thickness_min` | mm       | `value * (source_dpi / 25.4)` |
+| `dispersion`    | `dispersion`    | points   | `value * (source_dpi / 72.0)` |
+| `angle`         | `angle`         | degrees  | No conversion                 |
+| `smoothness`    | `contrast`      | unitless | No conversion                 |
+| `uplimit`       | `break_up`      | 0--255   | No conversion                 |
+| `downlimit`     | `break_down`    | 0--255   | No conversion                 |
 
 The `source_dpi` is taken from `style.props.dpi` (defaulting to 72 if zero).
 
@@ -126,14 +126,14 @@ The `source_dpi` is taken from `style.props.dpi` (defaulting to 72 if zero).
 
 The `render_timeout` parameter (default 300 seconds) controls how long `apply_style` waits for rendering. Complex fills at high resolution may need the full 300 s:
 
-| Fill type | Typical render time (1920x1080 @ 72 dpi) |
-|-----------|------------------------------------------|
-| `linear`, `wave` | < 2 s |
-| `circular`, `radial`, `spiral` | 2--5 s |
-| `scribble`, `halftone` | 5--15 s |
-| `handmade` | 5--30 s |
-| `fractals` (high depth) | 30--300 s |
-| `trace` | 10--60 s |
+| Fill type                      | Typical render time (1920x1080 @ 72 dpi) |
+| ------------------------------ | ---------------------------------------- |
+| `linear`, `wave`               | < 2 s                                    |
+| `circular`, `radial`, `spiral` | 2--5 s                                   |
+| `scribble`, `halftone`         | 5--15 s                                  |
+| `handmade`                     | 5--30 s                                  |
+| `fractals` (high depth)        | 30--300 s                                |
+| `trace`                        | 10--60 s                                 |
 
 For batch processing, 72 dpi is the recommended target: it renders faster than 150 or 300 dpi with minimal visual difference in SVG output.
 
@@ -167,22 +167,22 @@ The geometric mean preserves the style's visual density regardless of aspect rat
 
 These parameters are multiplied by the scale factor in relative mode:
 
-| Parser field | MCP name | Why it's spatial |
-|-------------|----------|------------------|
-| `interval` | `interval` | Line spacing -- mm |
-| `multiplier` | `thickness` | Stroke width multiplier -- mm |
-| `thickness_min` | `thickness_min` | Minimum stroke width -- mm |
-| `dispersion` | `dispersion` | Random perpendicular offset -- mm |
+| Parser field    | MCP name        | Why it's spatial                  |
+| --------------- | --------------- | --------------------------------- |
+| `interval`      | `interval`      | Line spacing -- mm                |
+| `multiplier`    | `thickness`     | Stroke width multiplier -- mm     |
+| `thickness_min` | `thickness_min` | Minimum stroke width -- mm        |
+| `dispersion`    | `dispersion`    | Random perpendicular offset -- mm |
 
 These parameters are **not** scaled (they are ratios, angles, or thresholds):
 
-| Parser field | MCP name | Why it's not spatial |
-|-------------|----------|---------------------|
-| `angle` | `angle` | Degrees -- scale-independent |
-| `smoothness` | `contrast` | Unitless curve parameter |
-| `uplimit` | `break_up` | Brightness threshold (0--255) |
-| `downlimit` | `break_down` | Brightness threshold (0--255) |
-| `shear` | -- | Angle in degrees |
+| Parser field | MCP name     | Why it's not spatial          |
+| ------------ | ------------ | ----------------------------- |
+| `angle`      | `angle`      | Degrees -- scale-independent  |
+| `smoothness` | `contrast`   | Unitless curve parameter      |
+| `uplimit`    | `break_up`   | Brightness threshold (0--255) |
+| `downlimit`  | `break_down` | Brightness threshold (0--255) |
+| `shear`      | --           | Angle in degrees              |
 
 #### Edge case: very different aspect ratios
 
@@ -209,12 +209,12 @@ if styles_compatible(a, b):
 
 The `t` parameter controls the mix:
 
-| `t` value | Result |
-|-----------|--------|
-| `0.0` | Identical to style A |
-| `0.25` | 75% A, 25% B |
-| `0.5` | Halfway between A and B |
-| `1.0` | Identical to style B |
+| `t` value | Result                  |
+| --------- | ----------------------- |
+| `0.0`     | Identical to style A    |
+| `0.25`    | 75% A, 25% B            |
+| `0.5`     | Halfway between A and B |
+| `1.0`     | Identical to style B    |
 
 The value is clamped to `[0.0, 1.0]`.
 
@@ -285,9 +285,9 @@ svg = apply_style(client, style, "photo.jpg", save_lines_to="styled.lines")
 
 The path this takes depends on the style mode:
 
-| Mode | Save mechanism | When it happens |
-|------|---------------|-----------------|
-| `"fast"` | `shutil.copy2()` of the modified temp `.lines` file | Before opening in the app |
+| Mode     | Save mechanism                                       | When it happens                 |
+| -------- | ---------------------------------------------------- | ------------------------------- |
+| `"fast"` | `shutil.copy2()` of the modified temp `.lines` file  | Before opening in the app       |
 | `"slow"` | `client.save_document(path)` after building the tree | After render, before SVG export |
 
 The fast path is a file copy (no MCP roundtrip), so it is faster and produces a `.lines` file that exactly matches what the app sees. The slow path calls `save_document`, which triggers the app's serialiser.

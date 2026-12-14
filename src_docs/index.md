@@ -1,4 +1,3 @@
-
 [Vexy Lines for Mac & Windows](https://vexy.art/lines/) | [Download](https://www.vexy.art/lines/#buy) | [Buy](https://www.vexy.art/lines/#buy) | [Batch GUI](https://vexy.dev/vexy-lines-run/) | [CLI/MCP](https://vexy.dev/vexy-lines-cli/) | **API** | [.lines format](https://vexy.dev/vexy-lines-py/)
 
 [![Vexy Lines](https://i.vexy.art/vl/websiteart/vexy-lines-hero-poster.png)](https://www.vexy.art/lines/)
@@ -11,7 +10,6 @@ Connect to the Vexy Lines app over TCP, drive it programmatically, and transfer 
 
 - [On Github](https://github.com/vexyart/vexy-lines-apy)
 - [On PyPI](https://pypi.org/project/vexy-lines-apy/)
-
 
 ## Three entry points
 

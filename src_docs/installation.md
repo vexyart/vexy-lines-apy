@@ -24,15 +24,15 @@ uv add vexy-lines-apy
 
 ## Runtime dependencies
 
-| Package | Version | Why |
-|---------|---------|-----|
-| `vexy-lines-py` | `>=0.1.0` | `.lines` file parser and types (`GroupInfo`, `LayerInfo`, `FillNode`, `FillParams`, `DocumentProps`) |
-| `loguru` | `>=0.7.2` | Structured debug logging |
-| `typing-extensions` | `>=4.0` | Backported type hints for Python 3.11 |
-| `Pillow` | `>=10.0.0` | Image manipulation (source image dimensions, frame extraction, resizing) |
-| `resvg-py` | `>=0.2.0` | SVG rasterisation for video frame pipeline |
-| `opencv-python-headless` | `>=4.8.0` | Video decoding/encoding and frame extraction |
-| `av` | `>=12.0.0` | Additional video container support |
+| Package                  | Version    | Why                                                                                                  |
+| ------------------------ | ---------- | ---------------------------------------------------------------------------------------------------- |
+| `vexy-lines-py`          | `>=0.1.0`  | `.lines` file parser and types (`GroupInfo`, `LayerInfo`, `FillNode`, `FillParams`, `DocumentProps`) |
+| `loguru`                 | `>=0.7.2`  | Structured debug logging                                                                             |
+| `typing-extensions`      | `>=4.0`    | Backported type hints for Python 3.11                                                                |
+| `Pillow`                 | `>=10.0.0` | Image manipulation (source image dimensions, frame extraction, resizing)                             |
+| `resvg-py`               | `>=0.2.0`  | SVG rasterisation for video frame pipeline                                                           |
+| `opencv-python-headless` | `>=4.8.0`  | Video decoding/encoding and frame extraction                                                         |
+| `av`                     | `>=12.0.0` | Additional video container support                                                                   |
 
 ### What works without the app
 
@@ -65,10 +65,10 @@ Adds the `svglab` package, which enables `client.svg_parsed()`. That method retu
 
 ### External tools (optional, not Python packages)
 
-| Tool | Used by | Purpose |
-|------|---------|---------|
-| `ffprobe` | `probe()` | Audio stream detection in video files |
-| `ffmpeg` | `process_video()` | Audio stream merging in output videos |
+| Tool      | Used by           | Purpose                               |
+| --------- | ----------------- | ------------------------------------- |
+| `ffprobe` | `probe()`         | Audio stream detection in video files |
+| `ffmpeg`  | `process_video()` | Audio stream merging in output videos |
 
 Both are optional. Without them, `VideoInfo.has_audio` defaults to `False` and video output has no audio track.
 
@@ -102,11 +102,11 @@ with MCPClient(auto_launch=False) as vl:
 
 Auto-launch behaviour by platform:
 
-| Platform | Mechanism |
-|----------|-----------|
-| macOS | `open -a "Vexy Lines"` |
-| Windows | Searches standard install paths for `Vexy Lines.exe` |
-| Linux | Not supported (raises `MCPError`) |
+| Platform | Mechanism                                            |
+| -------- | ---------------------------------------------------- |
+| macOS    | `open -a "Vexy Lines"`                               |
+| Windows  | Searches standard install paths for `Vexy Lines.exe` |
+| Linux    | Not supported (raises `MCPError`)                    |
 
 After launching, the client polls the TCP port for up to 30 seconds with exponential back-off before giving up.
 

@@ -104,20 +104,20 @@ After handshake, you can call `tools/list` to get the full tool catalog:
 
 The response contains a `tools` array with name, description, and JSON Schema for each tool's parameters. `MCPClient` does not call this automatically: it uses hardcoded method wrappers instead.
 
----
+______________________________________________________________________
 
 ## Coordinates
 
 All spatial coordinates are in **pixels at the document's DPI**. Origin is top-left corner. The server converts to internal units automatically:
 
-| Internal unit | Conversion | Applies to |
-|---------------|------------|------------|
-| Millimetres | `px * 25.4 / dpi` | `thickness`, `thickness_min` |
-| Points | `px * 72 / dpi` | `interval`, `dispersion` |
-| Degrees | No conversion | `angle`, `rotate_deg` |
-| Unitless | No conversion | `contrast`, `break_up`, `break_down`, ratios |
+| Internal unit | Conversion        | Applies to                                   |
+| ------------- | ----------------- | -------------------------------------------- |
+| Millimetres   | `px * 25.4 / dpi` | `thickness`, `thickness_min`                 |
+| Points        | `px * 72 / dpi`   | `interval`, `dispersion`                     |
+| Degrees       | No conversion     | `angle`, `rotate_deg`                        |
+| Unitless      | No conversion     | `contrast`, `break_up`, `break_down`, ratios |
 
----
+______________________________________________________________________
 
 ## The 25 tools
 
@@ -127,12 +127,12 @@ All spatial coordinates are in **pixels at the document's DPI**. Origin is top-l
 
 Create a new document with optional source image.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `width` | `float` | no | inferred | Document width in pixels |
-| `height` | `float` | no | inferred | Document height in pixels |
-| `dpi` | `int` | no | `300` | Document resolution |
-| `source_image` | `string` | no | -- | Absolute path to source image file |
+| Parameter      | Type     | Required | Default  | Description                        |
+| -------------- | -------- | -------- | -------- | ---------------------------------- |
+| `width`        | `float`  | no       | inferred | Document width in pixels           |
+| `height`       | `float`  | no       | inferred | Document height in pixels          |
+| `dpi`          | `int`    | no       | `300`    | Document resolution                |
+| `source_image` | `string` | no       | --       | Absolute path to source image file |
 
 When `source_image` is provided without `width`/`height`, the document dimensions are inferred from the image. The source image is embedded in the document.
 
@@ -142,9 +142,9 @@ When `source_image` is provided without `width`/`height`, the document dimension
 
 Open a `.lines` file from disk.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `path` | `string` | yes | Absolute path to `.lines` file |
+| Parameter | Type     | Required | Description                    |
+| --------- | -------- | -------- | ------------------------------ |
+| `path`    | `string` | yes      | Absolute path to `.lines` file |
 
 **Response** (text): status string.
 
@@ -152,9 +152,9 @@ Open a `.lines` file from disk.
 
 Save the current document. Omit `path` to save in-place.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `path` | `string` | no | Absolute path for Save As |
+| Parameter | Type     | Required | Description               |
+| --------- | -------- | -------- | ------------------------- |
+| `path`    | `string` | no       | Absolute path for Save As |
 
 **Response** (text): status string.
 
@@ -162,11 +162,11 @@ Save the current document. Omit `path` to save in-place.
 
 Export the document to a file.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `path` | `string` | yes | -- | Absolute output path |
-| `format` | `string` | no | inferred from extension | `"svg"`, `"pdf"`, `"png"`, `"jpg"`, or `"eps"` |
-| `dpi` | `int` | no | document DPI | Override resolution for export |
+| Parameter | Type     | Required | Default                 | Description                                    |
+| --------- | -------- | -------- | ----------------------- | ---------------------------------------------- |
+| `path`    | `string` | yes      | --                      | Absolute output path                           |
+| `format`  | `string` | no       | inferred from extension | `"svg"`, `"pdf"`, `"png"`, `"jpg"`, or `"eps"` |
+| `dpi`     | `int`    | no       | document DPI            | Override resolution for export                 |
 
 **Response** (text): status string.
 
@@ -186,7 +186,7 @@ Get metadata about the current document. No parameters.
 }
 ```
 
----
+______________________________________________________________________
 
 ### Structure tools (5)
 
@@ -237,11 +237,11 @@ Node types: `"document"` (root, one per document), `"group"`, `"layer"`, `"fill"
 
 Add a new group to the document tree.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `parent_id` | `int` | no | document root | Parent object ID |
-| `caption` | `string` | no | auto-generated | Group display name |
-| `source_image_path` | `string` | no | -- | Source image for the group |
+| Parameter           | Type     | Required | Default        | Description                |
+| ------------------- | -------- | -------- | -------------- | -------------------------- |
+| `parent_id`         | `int`    | no       | document root  | Parent object ID           |
+| `caption`           | `string` | no       | auto-generated | Group display name         |
+| `source_image_path` | `string` | no       | --             | Source image for the group |
 
 **Response** (JSON): `{"id": 5}`: object ID of the created group.
 
@@ -249,9 +249,9 @@ Add a new group to the document tree.
 
 Add a new layer to a group.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `group_id` | `int` | yes | Parent group object ID |
+| Parameter  | Type  | Required | Description            |
+| ---------- | ----- | -------- | ---------------------- |
+| `group_id` | `int` | yes      | Parent group object ID |
 
 **Response** (JSON): `{"id": 6}`: object ID of the created layer.
 
@@ -259,27 +259,27 @@ Add a new layer to a group.
 
 Add a fill algorithm to a layer.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `layer_id` | `int` | yes | -- | Parent layer object ID |
-| `fill_type` | `string` | yes | -- | Algorithm name (see table below) |
-| `color` | `string` | no | -- | Hex colour `"#RRGGBB"` or `"#RRGGBBAA"` |
-| `params` | `object` | no | -- | Initial fill parameters dict |
+| Parameter   | Type     | Required | Default | Description                             |
+| ----------- | -------- | -------- | ------- | --------------------------------------- |
+| `layer_id`  | `int`    | yes      | --      | Parent layer object ID                  |
+| `fill_type` | `string` | yes      | --      | Algorithm name (see table below)        |
+| `color`     | `string` | no       | --      | Hex colour `"#RRGGBB"` or `"#RRGGBBAA"` |
+| `params`    | `object` | no       | --      | Initial fill parameters dict            |
 
 Valid `fill_type` values:
 
-| Value | Algorithm | Description |
-|-------|-----------|-------------|
-| `"linear"` | Linear strokes | Parallel straight lines at a given angle |
-| `"wave"` | Sigmoid/wave strokes | Sinusoidal parallel lines |
-| `"circular"` | Circular strokes | Concentric circles from a centre point |
-| `"radial"` | Radial strokes | Lines radiating outward from a centre |
-| `"spiral"` | Spiral strokes | Spiralling outward from a centre |
-| `"scribble"` | Scribble strokes | Random hand-drawn-looking paths |
-| `"halftone"` | Halftone dots | Dot/circle grid simulating halftone printing |
-| `"handmade"` | Free-curve strokes | User-drawn or pattern-based curves |
+| Value        | Algorithm            | Description                                                 |
+| ------------ | -------------------- | ----------------------------------------------------------- |
+| `"linear"`   | Linear strokes       | Parallel straight lines at a given angle                    |
+| `"wave"`     | Sigmoid/wave strokes | Sinusoidal parallel lines                                   |
+| `"circular"` | Circular strokes     | Concentric circles from a centre point                      |
+| `"radial"`   | Radial strokes       | Lines radiating outward from a centre                       |
+| `"spiral"`   | Spiral strokes       | Spiralling outward from a centre                            |
+| `"scribble"` | Scribble strokes     | Random hand-drawn-looking paths                             |
+| `"halftone"` | Halftone dots        | Dot/circle grid simulating halftone printing                |
+| `"handmade"` | Free-curve strokes   | User-drawn or pattern-based curves                          |
 | `"fractals"` | Peano/fractal curves | Space-filling fractal curves (slow to render at high depth) |
-| `"trace"` | Traced area | Edge-tracing vectorisation of the source image |
+| `"trace"`    | Traced area          | Edge-tracing vectorisation of the source image              |
 
 **Response** (JSON): `{"id": 7}`: object ID of the created fill.
 
@@ -287,13 +287,13 @@ Valid `fill_type` values:
 
 Delete any object (group, layer, or fill) from the document tree.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `int` | yes | Object ID to delete |
+| Parameter | Type  | Required | Description         |
+| --------- | ----- | -------- | ------------------- |
+| `id`      | `int` | yes      | Object ID to delete |
 
 **Response** (text): status string.
 
----
+______________________________________________________________________
 
 ### Fill parameter tools (2)
 
@@ -301,9 +301,9 @@ Delete any object (group, layer, or fill) from the document tree.
 
 Get all current parameters of a fill.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `int` | yes | Fill object ID |
+| Parameter | Type  | Required | Description    |
+| --------- | ----- | -------- | -------------- |
+| `id`      | `int` | yes      | Fill object ID |
 
 **Response** (JSON): dict of parameter names to current values. The keys depend on the fill type (see [parameter reference](#fill-parameter-reference) below).
 
@@ -311,10 +311,10 @@ Get all current parameters of a fill.
 
 Set one or more parameters on a fill.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `int` | yes | Fill object ID |
-| `params` | `object` | yes | Dict of parameter names to new values |
+| Parameter | Type     | Required | Description                           |
+| --------- | -------- | -------- | ------------------------------------- |
+| `id`      | `int`    | yes      | Fill object ID                        |
+| `params`  | `object` | yes      | Dict of parameter names to new values |
 
 All spatial values must be in **pixels**. The server converts internally. Example wire message:
 
@@ -341,7 +341,7 @@ All spatial values must be in **pixels**. The server converts internally. Exampl
 
 **Response** (text): status string.
 
----
+______________________________________________________________________
 
 ### Visual tools (7)
 
@@ -349,38 +349,38 @@ All spatial values must be in **pixels**. The server converts internally. Exampl
 
 Set the source image for a group.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `image_path` | `string` | yes | -- | Absolute path to image file |
-| `group_id` | `int` | no | current group | Target group |
+| Parameter    | Type     | Required | Default       | Description                 |
+| ------------ | -------- | -------- | ------------- | --------------------------- |
+| `image_path` | `string` | yes      | --            | Absolute path to image file |
+| `group_id`   | `int`    | no       | current group | Target group                |
 
 #### `set_caption`
 
 Rename an object.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `int` | yes | Object ID |
-| `caption` | `string` | yes | New display name |
+| Parameter | Type     | Required | Description      |
+| --------- | -------- | -------- | ---------------- |
+| `id`      | `int`    | yes      | Object ID        |
+| `caption` | `string` | yes      | New display name |
 
 #### `set_visible`
 
 Toggle object visibility.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `int` | yes | Object ID |
-| `visible` | `boolean` | yes | `true` to show, `false` to hide |
+| Parameter | Type      | Required | Description                     |
+| --------- | --------- | -------- | ------------------------------- |
+| `id`      | `int`     | yes      | Object ID                       |
+| `visible` | `boolean` | yes      | `true` to show, `false` to hide |
 
 #### `set_layer_mask`
 
 Set an SVG vector mask on a layer.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `layer_id` | `int` | yes | -- | Target layer |
-| `paths` | `array[string]` | yes | -- | SVG path data strings |
-| `mode` | `string` | no | `"create"` | `"create"` (replace), `"add"` (union), `"subtract"` (difference) |
+| Parameter  | Type            | Required | Default    | Description                                                      |
+| ---------- | --------------- | -------- | ---------- | ---------------------------------------------------------------- |
+| `layer_id` | `int`           | yes      | --         | Target layer                                                     |
+| `paths`    | `array[string]` | yes      | --         | SVG path data strings                                            |
+| `mode`     | `string`        | no       | `"create"` | `"create"` (replace), `"add"` (union), `"subtract"` (difference) |
 
 SVG path data uses standard syntax: `"M 0 0 L 100 0 L 100 100 L 0 100 Z"`. Coordinates are in pixels at document DPI, origin top-left.
 
@@ -388,9 +388,9 @@ SVG path data uses standard syntax: `"M 0 0 L 100 0 L 100 100 L 0 100 Z"`. Coord
 
 Get the current mask data for a layer.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `layer_id` | `int` | yes | Target layer |
+| Parameter  | Type  | Required | Description  |
+| ---------- | ----- | -------- | ------------ |
+| `layer_id` | `int` | yes      | Target layer |
 
 **Response** (JSON): mask data dict.
 
@@ -398,26 +398,26 @@ Get the current mask data for a layer.
 
 Apply a 2D affine transform to a layer.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `id` | `int` | yes | -- | Target layer |
-| `translate_x` | `float` | no | `0` | Horizontal translation in pixels |
-| `translate_y` | `float` | no | `0` | Vertical translation in pixels |
-| `rotate_deg` | `float` | no | `0` | Rotation angle in degrees |
-| `scale_x` | `float` | no | `1` | Horizontal scale factor |
-| `scale_y` | `float` | no | `1` | Vertical scale factor |
+| Parameter     | Type    | Required | Default | Description                      |
+| ------------- | ------- | -------- | ------- | -------------------------------- |
+| `id`          | `int`   | yes      | --      | Target layer                     |
+| `translate_x` | `float` | no       | `0`     | Horizontal translation in pixels |
+| `translate_y` | `float` | no       | `0`     | Vertical translation in pixels   |
+| `rotate_deg`  | `float` | no       | `0`     | Rotation angle in degrees        |
+| `scale_x`     | `float` | no       | `1`     | Horizontal scale factor          |
+| `scale_y`     | `float` | no       | `1`     | Vertical scale factor            |
 
 #### `set_layer_warp`
 
 Set perspective warp on a layer by specifying four corner positions.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `int` | yes | Target layer |
-| `top_left` | `[float, float]` | yes | `[x, y]` coordinates in pixels |
-| `top_right` | `[float, float]` | yes | `[x, y]` coordinates in pixels |
-| `bottom_right` | `[float, float]` | yes | `[x, y]` coordinates in pixels |
-| `bottom_left` | `[float, float]` | yes | `[x, y]` coordinates in pixels |
+| Parameter      | Type             | Required | Description                    |
+| -------------- | ---------------- | -------- | ------------------------------ |
+| `id`           | `int`            | yes      | Target layer                   |
+| `top_left`     | `[float, float]` | yes      | `[x, y]` coordinates in pixels |
+| `top_right`    | `[float, float]` | yes      | `[x, y]` coordinates in pixels |
+| `bottom_right` | `[float, float]` | yes      | `[x, y]` coordinates in pixels |
+| `bottom_left`  | `[float, float]` | yes      | `[x, y]` coordinates in pixels |
 
 Example: warp a 1000x1000 layer into a trapezoid:
 
@@ -431,7 +431,7 @@ vl.set_layer_warp(
 )
 ```
 
----
+______________________________________________________________________
 
 ### Control tools (6)
 
@@ -467,117 +467,117 @@ Get the currently selected objects. No parameters.
 
 Select an object by ID.
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `id` | `int` | yes | Object to select |
+| Parameter | Type  | Required | Description      |
+| --------- | ----- | -------- | ---------------- |
+| `id`      | `int` | yes      | Object to select |
 
----
+______________________________________________________________________
 
 ## Fill parameter reference
 
 ### Base parameters (all stroke fills except `trace`)
 
-| Parameter | Type | Unit | Description |
-|-----------|------|------|-------------|
-| `interval` | `float` | px (stored as pt) | Line spacing |
-| `angle` | `float` | degrees | Stroke angle |
-| `thickness` | `float` | px (stored as mm) | Stroke width multiplier |
-| `thickness_min` | `float` | px (stored as mm) | Minimum stroke width |
-| `contrast` | `float` | unitless | Tone-mapping curve steepness |
-| `smoothness` | `float` | unitless | Curve smoothness |
-| `break_up` | `float` | 0--255 | Upper brightness threshold |
-| `break_down` | `float` | 0--255 | Lower brightness threshold |
-| `dispersion` | `float` | px (stored as pt) | Random perpendicular offset |
-| `vdisp` | `float` | px | Random vertical displacement |
-| `color_mode` | `int` | enum | Colour mode (0=source, 2=static) |
-| `color_seg_len` | `float` | px | Colour segment length |
-| `color_seg_disp` | `float` | px | Colour segment dispersion |
-| `color` | `string` | hex | Fill colour (`"#RRGGBB"` or `"#RRGGBBAA"`) |
+| Parameter        | Type     | Unit              | Description                                |
+| ---------------- | -------- | ----------------- | ------------------------------------------ |
+| `interval`       | `float`  | px (stored as pt) | Line spacing                               |
+| `angle`          | `float`  | degrees           | Stroke angle                               |
+| `thickness`      | `float`  | px (stored as mm) | Stroke width multiplier                    |
+| `thickness_min`  | `float`  | px (stored as mm) | Minimum stroke width                       |
+| `contrast`       | `float`  | unitless          | Tone-mapping curve steepness               |
+| `smoothness`     | `float`  | unitless          | Curve smoothness                           |
+| `break_up`       | `float`  | 0--255            | Upper brightness threshold                 |
+| `break_down`     | `float`  | 0--255            | Lower brightness threshold                 |
+| `dispersion`     | `float`  | px (stored as pt) | Random perpendicular offset                |
+| `vdisp`          | `float`  | px                | Random vertical displacement               |
+| `color_mode`     | `int`    | enum              | Colour mode (0=source, 2=static)           |
+| `color_seg_len`  | `float`  | px                | Colour segment length                      |
+| `color_seg_disp` | `float`  | px                | Colour segment dispersion                  |
+| `color`          | `string` | hex               | Fill colour (`"#RRGGBB"` or `"#RRGGBBAA"`) |
 
 ### Wave extras
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter     | Type    | Description              |
+| ------------- | ------- | ------------------------ |
 | `wave_height` | `float` | Wave amplitude in pixels |
-| `wave_length` | `float` | Wavelength in pixels |
-| `wave_fade` | `float` | Fade factor |
-| `phase` | `float` | Phase offset |
-| `curviness` | `float` | Curve smoothness of wave |
+| `wave_length` | `float` | Wavelength in pixels     |
+| `wave_fade`   | `float` | Fade factor              |
+| `phase`       | `float` | Phase offset             |
+| `curviness`   | `float` | Curve smoothness of wave |
 
 ### Circular extras
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `x0` | `float` | Centre X in pixels |
-| `y0` | `float` | Centre Y in pixels |
+| Parameter | Type    | Description        |
+| --------- | ------- | ------------------ |
+| `x0`      | `float` | Centre X in pixels |
+| `y0`      | `float` | Centre Y in pixels |
 
 ### Radial extras
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `x0` | `float` | Centre X in pixels |
-| `y0` | `float` | Centre Y in pixels |
-| `r0` | `float` | Starting radius in pixels |
-| `auto_distance` | `bool` | Auto-calculate line distance |
-| `auto_randomize` | `bool` | Randomise ray distribution |
+| Parameter        | Type    | Description                  |
+| ---------------- | ------- | ---------------------------- |
+| `x0`             | `float` | Centre X in pixels           |
+| `y0`             | `float` | Centre Y in pixels           |
+| `r0`             | `float` | Starting radius in pixels    |
+| `auto_distance`  | `bool`  | Auto-calculate line distance |
+| `auto_randomize` | `bool`  | Randomise ray distribution   |
 
 ### Spiral extras
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `x0` | `float` | Centre X in pixels |
-| `y0` | `float` | Centre Y in pixels |
-| `direction_ccw` | `bool` | Counter-clockwise direction |
+| Parameter       | Type    | Description                 |
+| --------------- | ------- | --------------------------- |
+| `x0`            | `float` | Centre X in pixels          |
+| `y0`            | `float` | Centre Y in pixels          |
+| `direction_ccw` | `bool`  | Counter-clockwise direction |
 
 ### Scribble extras
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `scribble_length` | `float` | Scribble path length |
-| `curviness` | `float` | Path curvature |
-| `variety` | `float` | Path variety |
-| `complexity` | `float` | Path complexity |
-| `rotation` | `float` | Pattern rotation in degrees |
-| `scribble_pattern` | `int` | Pattern preset index |
+| Parameter          | Type    | Description                 |
+| ------------------ | ------- | --------------------------- |
+| `scribble_length`  | `float` | Scribble path length        |
+| `curviness`        | `float` | Path curvature              |
+| `variety`          | `float` | Path variety                |
+| `complexity`       | `float` | Path complexity             |
+| `rotation`         | `float` | Pattern rotation in degrees |
+| `scribble_pattern` | `int`   | Pattern preset index        |
 
 ### Halftone extras
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `cell_size` | `float` | Cell size in pixels |
-| `rotation` | `float` | Grid rotation in degrees |
-| `halftone_mode` | `int` | Dot shape mode |
-| `rotation_mode` | `int` | Rotation algorithm |
-| `morphing` | `float` | Shape morphing factor |
-| `randomization` | `float` | Random offset factor |
+| Parameter       | Type    | Description              |
+| --------------- | ------- | ------------------------ |
+| `cell_size`     | `float` | Cell size in pixels      |
+| `rotation`      | `float` | Grid rotation in degrees |
+| `halftone_mode` | `int`   | Dot shape mode           |
+| `rotation_mode` | `int`   | Rotation algorithm       |
+| `morphing`      | `float` | Shape morphing factor    |
+| `randomization` | `float` | Random offset factor     |
 
 ### Handmade extras
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `mode` | `int` | Drawing mode preset |
-| `parity_mode` | `int` | Parity handling |
-| `is_filled` | `bool` | Fill closed paths |
-| `expand_lines` | `bool` | Expand line widths |
-| `averaging` | `float` | Smoothing factor |
+| Parameter      | Type    | Description         |
+| -------------- | ------- | ------------------- |
+| `mode`         | `int`   | Drawing mode preset |
+| `parity_mode`  | `int`   | Parity handling     |
+| `is_filled`    | `bool`  | Fill closed paths   |
+| `expand_lines` | `bool`  | Expand line widths  |
+| `averaging`    | `float` | Smoothing factor    |
 
 ### Fractals extras
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `depth` | `int` | Recursion depth (higher = slower render) |
-| `kind` | `int` | Fractal type preset |
+| Parameter | Type  | Description                              |
+| --------- | ----- | ---------------------------------------- |
+| `depth`   | `int` | Recursion depth (higher = slower render) |
+| `kind`    | `int` | Fractal type preset                      |
 
 ### Trace parameters (standalone, no base params)
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `smoothness` | `float` | Edge smoothness |
+| Parameter        | Type    | Description               |
+| ---------------- | ------- | ------------------------- |
+| `smoothness`     | `float` | Edge smoothness           |
 | `clearing_level` | `float` | Detail clearing threshold |
-| `detailing` | `float` | Detail level |
-| `color_mode` | `int` | Colour mode |
+| `detailing`      | `float` | Detail level              |
+| `color_mode`     | `int`   | Colour mode               |
 
----
+______________________________________________________________________
 
 ## Error handling
 
@@ -589,15 +589,15 @@ Server errors are returned as JSON-RPC error objects:
 
 `MCPClient` raises `MCPError` with the error code and message. Common error codes:
 
-| Code | Meaning |
-|------|---------|
+| Code     | Meaning                                                      |
+| -------- | ------------------------------------------------------------ |
 | `-32000` | Application error (e.g. no document open, invalid object ID) |
-| `-32600` | Invalid request |
-| `-32601` | Method not found |
-| `-32602` | Invalid params |
-| `-32603` | Internal error |
+| `-32600` | Invalid request                                              |
+| `-32601` | Method not found                                             |
+| `-32602` | Invalid params                                               |
+| `-32603` | Internal error                                               |
 
----
+______________________________________________________________________
 
 ## Bridge binary
 

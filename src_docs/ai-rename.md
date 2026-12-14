@@ -1,4 +1,3 @@
-
 [Vexy Lines for Mac & Windows](https://vexy.art/lines/) | [Help & Docs](https://help.vexy.art/lines/) | [Batch GUI](https://vexy.dev/vexy-lines-run/) | [CLI/MCP](https://vexy.dev/vexy-lines-cli/) | **API** | [.lines format](https://vexy.dev/vexy-lines-py/)
 
 # AI-assisted rename of layers & fills
@@ -12,19 +11,19 @@ It works by rendering each fill in isolation, asking a vision-language model (VL
 For a `.lines` file with *N* fills:
 
 1. **Parse the structure** with [`vexy-lines-py`](https://vexy.dev/vexy-lines-py/) to enumerate every group, layer, and fill (with their object IDs).
-2. **Render the full artwork** once (all fills, as authored). This is the "context" image.
-3. **For each fill**, render it *in isolation*: write a copy of the `.lines` file with only that fill (and its containing layer/groups) visible, open *that* file in Vexy Lines, render, and export.
-4. **Build an "inspection image"** for the fill:
-    - find the bounding box of the visible (non-white) content in the single-fill render;
-    - composite the full artwork on top at 20% opacity for context;
-    - draw a 5px-thick red rectangle around the bounding box.
-5. **Ask a VLM** to describe, telegraphically in three words, *where* and *what* is inside the red rectangle.
-6. **Slugify** the description with [`pathvalidate`](https://pypi.org/project/pathvalidate/) + [`python-slugify`](https://pypi.org/project/python-slugify/) into a filesystem-safe caption.
-7. **Name each layer** by asking the model for a short name from its fills' descriptions, then slugify it.
-8. **Write the renamed `.lines`** by rewriting only the `caption` attributes. Every fill parameter, mask, mesh, and embedded image is preserved byte-for-byte.
+1. **Render the full artwork** once (all fills, as authored). This is the "context" image.
+1. **For each fill**, render it *in isolation*: write a copy of the `.lines` file with only that fill (and its containing layer/groups) visible, open *that* file in Vexy Lines, render, and export.
+1. **Build an "inspection image"** for the fill:
+   - find the bounding box of the visible (non-white) content in the single-fill render;
+   - composite the full artwork on top at 20% opacity for context;
+   - draw a 5px-thick red rectangle around the bounding box.
+1. **Ask a VLM** to describe, telegraphically in three words, *where* and *what* is inside the red rectangle.
+1. **Slugify** the description with [`pathvalidate`](https://pypi.org/project/pathvalidate/) + [`python-slugify`](https://pypi.org/project/python-slugify/) into a filesystem-safe caption.
+1. **Name each layer** by asking the model for a short name from its fills' descriptions, then slugify it.
+1. **Write the renamed `.lines`** by rewriting only the `caption` attributes. Every fill parameter, mask, mesh, and embedded image is preserved byte-for-byte.
 
 !!! warning "Why visibility is baked into a file copy"
-    Toggling visibility *live* over the MCP API (`set_visible`) does **not** change what the app exports: every per-fill render comes out identical. The renamer instead writes a copy of the `.lines` with `visible="0"` / `visible="1"` baked into the XML (via `vexy_lines.set_visibility`) and opens that file. The app honours the `visible` attribute on load, so each fill renders correctly in isolation.
+Toggling visibility *live* over the MCP API (`set_visible`) does **not** change what the app exports: every per-fill render comes out identical. The renamer instead writes a copy of the `.lines` with `visible="0"` / `visible="1"` baked into the XML (via `vexy_lines.set_visibility`) and opens that file. The app honours the `visible` attribute on load, so each fill renders correctly in isolation.
 
 ## Quick start
 
@@ -60,12 +59,12 @@ with MCPClient() as vl:
 
 The renamer talks to a single **OpenAI-compatible** `/v1` endpoint and uses two models: a *vision* model to describe each fill and a *text* model to name each layer (they can be the same). Everything is configured from four environment variables, read by `default_config()`:
 
-| Setting | Environment variable | `VLMConfig` field |
-|---|---|---|
-| API base URL | `VEXY_LINES_LLM_API_URL` | `api_url` |
-| API key | `VEXY_LINES_LLM_API_KEY` | `api_key` |
-| Vision model | `VEXY_LINES_LLM_MODEL_VISION` | `model_vision` |
-| Text model | `VEXY_LINES_VLM_MODEL` | `model` |
+| Setting      | Environment variable          | `VLMConfig` field |
+| ------------ | ----------------------------- | ----------------- |
+| API base URL | `VEXY_LINES_LLM_API_URL`      | `api_url`         |
+| API key      | `VEXY_LINES_LLM_API_KEY`      | `api_key`         |
+| Vision model | `VEXY_LINES_LLM_MODEL_VISION` | `model_vision`    |
+| Text model   | `VEXY_LINES_VLM_MODEL`        | `model`           |
 
 ```bash
 export VEXY_LINES_LLM_API_URL="http://127.0.0.1:1234/v1"

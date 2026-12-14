@@ -28,20 +28,20 @@ MCPClient(
 )
 ```
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `host` | `str` | `"127.0.0.1"` | Server address |
-| `port` | `int` | `47384` | Server TCP port |
-| `timeout` | `float` | `30.0` | Socket timeout in seconds for all operations |
-| `auto_launch` | `bool` | `True` | Launch the Vexy Lines app if connection fails |
+| Parameter     | Type    | Default       | Description                                   |
+| ------------- | ------- | ------------- | --------------------------------------------- |
+| `host`        | `str`   | `"127.0.0.1"` | Server address                                |
+| `port`        | `int`   | `47384`       | Server TCP port                               |
+| `timeout`     | `float` | `30.0`        | Socket timeout in seconds for all operations  |
+| `auto_launch` | `bool`  | `True`        | Launch the Vexy Lines app if connection fails |
 
 ### Connection lifecycle
 
 1. **`__enter__`** calls `_connect()` then `_handshake()`.
-2. **`_connect()`** opens a TCP socket. On failure, if `auto_launch=True`, launches the app and polls with exponential back-off (0.5 s initial, 1.2x growth, 2.0 s cap) for up to 30 seconds.
-3. **`_handshake()`** sends `initialize` with protocol version `"2024-11-05"` and client info `{"name": "vexy-lines-apy", "version": "1.0.0"}`. Validates the server returns the same protocol version. Sends `notifications/initialized` notification.
-4. **Tool calls** use `_send_request("tools/call", ...)` which assigns an auto-incrementing integer request ID.
-5. **`__exit__`** shuts down and closes the socket.
+1. **`_connect()`** opens a TCP socket. On failure, if `auto_launch=True`, launches the app and polls with exponential back-off (0.5 s initial, 1.2x growth, 2.0 s cap) for up to 30 seconds.
+1. **`_handshake()`** sends `initialize` with protocol version `"2024-11-05"` and client info `{"name": "vexy-lines-apy", "version": "1.0.0"}`. Validates the server returns the same protocol version. Sends `notifications/initialized` notification.
+1. **Tool calls** use `_send_request("tools/call", ...)` which assigns an auto-incrementing integer request ID.
+1. **`__exit__`** shuts down and closes the socket.
 
 ### Auto-launch behaviour
 
@@ -53,7 +53,7 @@ When `auto_launch=True` and the initial connection fails:
 
 After launching, polls the TCP port for up to 30 seconds before giving up.
 
----
+______________________________________________________________________
 
 ### Document methods
 
@@ -71,12 +71,12 @@ def new_document(
 ) -> NewDocumentResult
 ```
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `width` | `float \| None` | `None` | Width in pixels (inferred from source image if omitted) |
-| `height` | `float \| None` | `None` | Height in pixels (inferred from source image if omitted) |
-| `dpi` | `float` | `300` | Document resolution |
-| `source_image` | `str \| None` | `None` | Path to source image file (resolved to absolute) |
+| Parameter      | Type            | Default | Description                                              |
+| -------------- | --------------- | ------- | -------------------------------------------------------- |
+| `width`        | `float \| None` | `None`  | Width in pixels (inferred from source image if omitted)  |
+| `height`       | `float \| None` | `None`  | Height in pixels (inferred from source image if omitted) |
+| `dpi`          | `float`         | `300`   | Document resolution                                      |
+| `source_image` | `str \| None`   | `None`  | Path to source image file (resolved to absolute)         |
 
 Returns a [`NewDocumentResult`](#newdocumentresult) with the created document's metadata.
 
@@ -111,11 +111,11 @@ def export_document(
 ) -> str
 ```
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `path` | `str` | required | Output file path (resolved to absolute) |
-| `dpi` | `int \| None` | `None` | Override document DPI for export |
-| `format` | `str \| None` | `None` | `"svg"`, `"pdf"`, `"png"`, `"jpg"`, or `"eps"` |
+| Parameter | Type          | Default  | Description                                    |
+| --------- | ------------- | -------- | ---------------------------------------------- |
+| `path`    | `str`         | required | Output file path (resolved to absolute)        |
+| `dpi`     | `int \| None` | `None`   | Override document DPI for export               |
+| `format`  | `str \| None` | `None`   | `"svg"`, `"pdf"`, `"png"`, `"jpg"`, or `"eps"` |
 
 #### `get_document_info() -> DocumentInfo`
 
@@ -125,7 +125,7 @@ Returns a [`DocumentInfo`](#documentinfo) with dimensions, DPI, units, and unsav
 def get_document_info(self) -> DocumentInfo
 ```
 
----
+______________________________________________________________________
 
 ### Structure methods
 
@@ -150,11 +150,11 @@ def add_group(
 ) -> dict[str, object]
 ```
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `parent_id` | `int \| None` | `None` | Parent object ID (defaults to document root) |
-| `caption` | `str \| None` | `None` | Group display name |
-| `source_image_path` | `str \| None` | `None` | Source image for the group |
+| Parameter           | Type          | Default | Description                                  |
+| ------------------- | ------------- | ------- | -------------------------------------------- |
+| `parent_id`         | `int \| None` | `None`  | Parent object ID (defaults to document root) |
+| `caption`           | `str \| None` | `None`  | Group display name                           |
+| `source_image_path` | `str \| None` | `None`  | Source image for the group                   |
 
 Returns a dict containing `"id"` of the created group.
 
@@ -182,12 +182,12 @@ def add_fill(
 ) -> dict[str, object]
 ```
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `layer_id` | `int` | required | Parent layer object ID |
-| `fill_type` | `str` | required | One of `FILL_TYPES`: `"linear"`, `"wave"`, `"circular"`, `"radial"`, `"spiral"`, `"scribble"`, `"halftone"`, `"handmade"`, `"fractals"`, `"trace"` |
-| `color` | `str \| None` | `None` | Hex colour string (`"#RRGGBB"` or `"#RRGGBBAA"`) |
-| `params` | `dict \| None` | `None` | Fill parameters dict (see [FILL_TYPE_PARAMS](#fill_type_params)) |
+| Parameter   | Type           | Default  | Description                                                                                                                                        |
+| ----------- | -------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `layer_id`  | `int`          | required | Parent layer object ID                                                                                                                             |
+| `fill_type` | `str`          | required | One of `FILL_TYPES`: `"linear"`, `"wave"`, `"circular"`, `"radial"`, `"spiral"`, `"scribble"`, `"halftone"`, `"handmade"`, `"fractals"`, `"trace"` |
+| `color`     | `str \| None`  | `None`   | Hex colour string (`"#RRGGBB"` or `"#RRGGBBAA"`)                                                                                                   |
+| `params`    | `dict \| None` | `None`   | Fill parameters dict (see [FILL_TYPE_PARAMS](#fill_type_params))                                                                                   |
 
 Returns a dict containing `"id"` of the created fill.
 
@@ -201,7 +201,7 @@ def delete_object(self, object_id: int) -> str
 
 Note: the wire argument key is `"id"`, not `"object_id"`.
 
----
+______________________________________________________________________
 
 ### Fill parameter methods
 
@@ -229,7 +229,7 @@ vl.set_fill_params(42, color="#ff0000", interval=3.0, angle=45)
 
 All spatial values (interval, thickness, dispersion) are in **pixels**. The server converts internally to mm or points based on the document DPI. See [FILL_TYPE_PARAMS](#fill_type_params) for valid parameter names per fill type.
 
----
+______________________________________________________________________
 
 ### Visual methods
 
@@ -270,11 +270,11 @@ def set_layer_mask(
 ) -> str
 ```
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `layer_id` | `int` | required | Target layer object ID |
-| `paths` | `list[str]` | required | SVG path data strings (e.g. `["M 0 0 L 100 100 Z"]`) |
-| `mode` | `str` | `"create"` | `"create"` (replace), `"add"` (union), `"subtract"` (difference) |
+| Parameter  | Type        | Default    | Description                                                      |
+| ---------- | ----------- | ---------- | ---------------------------------------------------------------- |
+| `layer_id` | `int`       | required   | Target layer object ID                                           |
+| `paths`    | `list[str]` | required   | SVG path data strings (e.g. `["M 0 0 L 100 100 Z"]`)             |
+| `mode`     | `str`       | `"create"` | `"create"` (replace), `"add"` (union), `"subtract"` (difference) |
 
 #### `get_layer_mask(layer_id) -> dict`
 
@@ -317,7 +317,7 @@ def set_layer_warp(
 ) -> str
 ```
 
----
+______________________________________________________________________
 
 ### Control methods
 
@@ -380,7 +380,7 @@ Select an object by ID. Wire argument key is `"id"`.
 def select_object(self, object_id: int) -> str
 ```
 
----
+______________________________________________________________________
 
 ### Export shortcuts
 
@@ -394,13 +394,13 @@ def export_jpeg(self, path: str, *, dpi: int | None = None) -> Path
 def export_eps(self, path: str, *, dpi: int | None = None) -> Path
 ```
 
-| Method | Format | Notes |
-|--------|--------|-------|
-| `export_svg(path, *, dpi=None)` | `"svg"` | Vector output |
-| `export_pdf(path, *, dpi=None)` | `"pdf"` | Vector output |
-| `export_png(path, *, dpi=None)` | `"png"` | Raster; lower DPI = faster export |
+| Method                           | Format  | Notes                             |
+| -------------------------------- | ------- | --------------------------------- |
+| `export_svg(path, *, dpi=None)`  | `"svg"` | Vector output                     |
+| `export_pdf(path, *, dpi=None)`  | `"pdf"` | Vector output                     |
+| `export_png(path, *, dpi=None)`  | `"png"` | Raster; lower DPI = faster export |
 | `export_jpeg(path, *, dpi=None)` | `"jpg"` | Raster; lower DPI = faster export |
-| `export_eps(path, *, dpi=None)` | `"eps"` | Encapsulated PostScript |
+| `export_eps(path, *, dpi=None)`  | `"eps"` | Encapsulated PostScript           |
 
 All return the resolved `Path` of the exported file.
 
@@ -422,7 +422,7 @@ def svg_parsed(self) -> object  # svglab.Svg at runtime
 
 Raises `ImportError` if `svglab` is not installed.
 
----
+______________________________________________________________________
 
 ### Low-level method
 
@@ -448,7 +448,7 @@ result = vl.call_tool("get_document_info")
 result = vl.call_tool("set_fill_params", {"id": 42, "params": {"color": "#ff0000"}})
 ```
 
----
+______________________________________________________________________
 
 ## MCPError
 
@@ -461,17 +461,17 @@ class MCPError(Exception):
 
 Common scenarios that raise `MCPError`:
 
-| Cause | Example message |
-|-------|-----------------|
-| Connection refused | `Cannot connect to Vexy Lines MCP server at 127.0.0.1:47384: ...` |
-| App not found (Windows) | `Vexy Lines not found. Install it or pass auto_launch=False...` |
-| Unsupported platform | `Auto-launch not supported on linux...` |
-| Server timeout | `Vexy Lines launched but MCP server not ready after 30s...` |
-| Protocol mismatch | `Protocol mismatch: client=2024-11-05, server=...` |
-| Server error | `MCP error -32000: No document open` |
-| Connection closed | `Connection closed by server` |
-| Invalid JSON | `Invalid JSON from server: ...` |
-| Unexpected response | `Unexpected response from new_document: ...` |
+| Cause                   | Example message                                                   |
+| ----------------------- | ----------------------------------------------------------------- |
+| Connection refused      | `Cannot connect to Vexy Lines MCP server at 127.0.0.1:47384: ...` |
+| App not found (Windows) | `Vexy Lines not found. Install it or pass auto_launch=False...`   |
+| Unsupported platform    | `Auto-launch not supported on linux...`                           |
+| Server timeout          | `Vexy Lines launched but MCP server not ready after 30s...`       |
+| Protocol mismatch       | `Protocol mismatch: client=2024-11-05, server=...`                |
+| Server error            | `MCP error -32000: No document open`                              |
+| Connection closed       | `Connection closed by server`                                     |
+| Invalid JSON            | `Invalid JSON from server: ...`                                   |
+| Unexpected response     | `Unexpected response from new_document: ...`                      |
 
 ```python
 from vexy_lines_api import MCPClient, MCPError
@@ -483,7 +483,7 @@ except MCPError as e:
     print(f"MCP failed: {e.message}")
 ```
 
----
+______________________________________________________________________
 
 ## Style functions
 
@@ -515,24 +515,24 @@ def apply_style(
 ) -> str
 ```
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `client` | `MCPClient` | required | Connected MCP client |
-| `style` | `Style` | required | Style to apply |
-| `source_image` | `str \| Path` | required | Path to source image |
-| `dpi` | `int` | `72` | Document DPI (lower = faster; 72 good for video) |
-| `relative` | `bool` | `False` | Scale spatial params to match target size |
-| `render_timeout` | `float` | `300.0` | Max seconds to wait for render (Fractals at high res may need 120-300 s) |
-| `style_mode` | `"auto" \| "fast" \| "slow"` | `"fast"` | Transfer strategy (see below) |
-| `save_lines_to` | `str \| Path \| None` | `None` | Save intermediate `.lines` to this path |
+| Parameter        | Type                         | Default  | Description                                                              |
+| ---------------- | ---------------------------- | -------- | ------------------------------------------------------------------------ |
+| `client`         | `MCPClient`                  | required | Connected MCP client                                                     |
+| `style`          | `Style`                      | required | Style to apply                                                           |
+| `source_image`   | `str \| Path`                | required | Path to source image                                                     |
+| `dpi`            | `int`                        | `72`     | Document DPI (lower = faster; 72 good for video)                         |
+| `relative`       | `bool`                       | `False`  | Scale spatial params to match target size                                |
+| `render_timeout` | `float`                      | `300.0`  | Max seconds to wait for render (Fractals at high res may need 120-300 s) |
+| `style_mode`     | `"auto" \| "fast" \| "slow"` | `"fast"` | Transfer strategy (see below)                                            |
+| `save_lines_to`  | `str \| Path \| None`        | `None`   | Save intermediate `.lines` to this path                                  |
 
 **Style modes:**
 
-| Mode | Strategy |
-|------|----------|
+| Mode     | Strategy                                                                                                                                                                                                                                         |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `"fast"` | XML source-image swap in the `.lines` file, then open in app. Preserves all fill params losslessly. If the source image has different dimensions, it is resized to match. Falls back to `"slow"` if the original `.lines` file is not available. |
-| `"slow"` | Creates a new document via MCP, replicates the style tree by calling `add_group` / `add_layer` / `add_fill` / `set_fill_params` for every node. |
-| `"auto"` | Uses `"fast"` if the target image pixel dimensions exactly match the embedded source image; otherwise `"slow"`. |
+| `"slow"` | Creates a new document via MCP, replicates the style tree by calling `add_group` / `add_layer` / `add_fill` / `set_fill_params` for every node.                                                                                                  |
+| `"auto"` | Uses `"fast"` if the target image pixel dimensions exactly match the embedded source image; otherwise `"slow"`.                                                                                                                                  |
 
 ### `create_styled_document(client, style, source_image, ...) -> None`
 
@@ -582,7 +582,7 @@ Check whether two styles have matching tree structures. Required before interpol
 def styles_compatible(a: Style, b: Style) -> bool
 ```
 
----
+______________________________________________________________________
 
 ## JobFolder
 
@@ -603,41 +603,41 @@ print(jf.src_path)      # /absolute/path/to/output-vljob/src/
 JobFolder(output_path: str | Path, *, force: bool = False)
 ```
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
+| Parameter     | Type          | Default  | Description                                  |
+| ------------- | ------------- | -------- | -------------------------------------------- |
 | `output_path` | `str \| Path` | required | Final output destination (file or directory) |
-| `force` | `bool` | `False` | Delete existing job folder and start fresh |
+| `force`       | `bool`        | `False`  | Delete existing job folder and start fresh   |
 
 **Path resolution:**
 
-| Output type | Example output path | Computed job folder |
-|-------------|--------------------|--------------------|
-| File (`.mp4`, `.png`, `.jpg`, `.jpeg`, `.svg`, `.lines`) | `./out/video.mp4` | `./out/video-vljob/` |
-| Directory | `./output/` | `./output-vljob/` |
+| Output type                                              | Example output path | Computed job folder  |
+| -------------------------------------------------------- | ------------------- | -------------------- |
+| File (`.mp4`, `.png`, `.jpg`, `.jpeg`, `.svg`, `.lines`) | `./out/video.mp4`   | `./out/video-vljob/` |
+| Directory                                                | `./output/`         | `./output-vljob/`    |
 
 Override with the `VEXY_LINES_JOB_FOLDER` environment variable.
 
 **Properties:**
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `path` | `Path` | The job folder directory |
-| `output_stem` | `str` | Base name for naming intermediate files |
-| `src_path` | `Path` | `{job_folder}/src/` directory for raw source frames |
+| Property      | Type   | Description                                         |
+| ------------- | ------ | --------------------------------------------------- |
+| `path`        | `Path` | The job folder directory                            |
+| `output_stem` | `str`  | Base name for naming intermediate files             |
+| `src_path`    | `Path` | `{job_folder}/src/` directory for raw source frames |
 
 **Methods:**
 
-| Method | Signature | Returns | Description |
-|--------|-----------|---------|-------------|
-| `asset_path` | `(name: str, ext: str)` | `Path` | `{job_folder}/{name}.{ext}` |
-| `frame_path` | `(name: str, frame_num: int, ext: str, *, pad_width: int)` | `Path` | `{job_folder}/{name}--{NNN}.{ext}` (zero-padded) |
-| `frame_src_path` | `(name: str, frame_num: int, ext: str, *, pad_width: int)` | `Path` | `{job_folder}/src/src--{name}--{NNN}.{ext}` |
-| `existing_frames` | `(name: str, ext: str)` | `set[int]` | Frame numbers already on disk |
-| `existing_src_frames` | `(name: str, ext: str)` | `set[int]` | Source frame numbers already on disk |
-| `copy_to_output` | `(src_name: str, dest: str \| Path)` | `Path` | Copy file from job folder to destination |
-| `cleanup` | `()` | `None` | Delete the entire job folder |
+| Method                | Signature                                                  | Returns    | Description                                      |
+| --------------------- | ---------------------------------------------------------- | ---------- | ------------------------------------------------ |
+| `asset_path`          | `(name: str, ext: str)`                                    | `Path`     | `{job_folder}/{name}.{ext}`                      |
+| `frame_path`          | `(name: str, frame_num: int, ext: str, *, pad_width: int)` | `Path`     | `{job_folder}/{name}--{NNN}.{ext}` (zero-padded) |
+| `frame_src_path`      | `(name: str, frame_num: int, ext: str, *, pad_width: int)` | `Path`     | `{job_folder}/src/src--{name}--{NNN}.{ext}`      |
+| `existing_frames`     | `(name: str, ext: str)`                                    | `set[int]` | Frame numbers already on disk                    |
+| `existing_src_frames` | `(name: str, ext: str)`                                    | `set[int]` | Source frame numbers already on disk             |
+| `copy_to_output`      | `(src_name: str, dest: str \| Path)`                       | `Path`     | Copy file from job folder to destination         |
+| `cleanup`             | `()`                                                       | `None`     | Delete the entire job folder                     |
 
----
+______________________________________________________________________
 
 ## Export pipeline
 
@@ -701,12 +701,12 @@ PreviewCallback  = Callable[[bytes], None]           # (image_bytes)
 
 ### Export errors
 
-| Exception | When raised |
-|-----------|-------------|
-| `ExportAborted` | Abort event was set during processing |
+| Exception               | When raised                                     |
+| ----------------------- | ----------------------------------------------- |
+| `ExportAborted`         | Abort event was set during processing           |
 | `ExportValidationError` | Missing required fields in legacy argument mode |
 
----
+______________________________________________________________________
 
 ## Video utilities
 
@@ -714,14 +714,14 @@ PreviewCallback  = Callable[[bytes], None]           # (image_bytes)
 
 Frozen dataclass with video metadata.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `width` | `int` | Frame width in pixels |
-| `height` | `int` | Frame height in pixels |
-| `fps` | `float` | Frames per second |
-| `total_frames` | `int` | Total number of frames |
-| `duration` | `float` | Duration in seconds |
-| `has_audio` | `bool` | Whether the file contains an audio stream (requires `ffprobe`) |
+| Field          | Type    | Description                                                    |
+| -------------- | ------- | -------------------------------------------------------------- |
+| `width`        | `int`   | Frame width in pixels                                          |
+| `height`       | `int`   | Frame height in pixels                                         |
+| `fps`          | `float` | Frames per second                                              |
+| `total_frames` | `int`   | Total number of frames                                         |
+| `duration`     | `float` | Duration in seconds                                            |
+| `has_audio`    | `bool`  | Whether the file contains an audio stream (requires `ffprobe`) |
 
 ### `probe(path) -> VideoInfo`
 
@@ -780,7 +780,7 @@ def process_video_with_style(
 ) -> VideoInfo
 ```
 
----
+______________________________________________________________________
 
 ## Media utilities
 
@@ -800,7 +800,7 @@ Scale a PIL Image to fit within `width x height` while preserving aspect ratio. 
 
 Truncate a string from the start, prepending `"..."` if truncated. For display in progress messages.
 
----
+______________________________________________________________________
 
 ## Dataclasses
 
@@ -808,12 +808,12 @@ Truncate a string from the start, prepending `"..."` if truncated. For display i
 
 A transferable style extracted from a `.lines` document.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `groups` | `list[GroupInfo \| LayerInfo]` | Top-level fill tree (from `vexy_lines.types`) |
-| `props` | `DocumentProps` | Document dimensions, DPI, and thickness/interval ranges |
-| `source_path` | `str \| None` | Path of the `.lines` file this style was extracted from |
-| `source_image_size` | `tuple[int, int] \| None` | `(width, height)` of the embedded source image in pixels |
+| Field               | Type                           | Description                                              |
+| ------------------- | ------------------------------ | -------------------------------------------------------- |
+| `groups`            | `list[GroupInfo \| LayerInfo]` | Top-level fill tree (from `vexy_lines.types`)            |
+| `props`             | `DocumentProps`                | Document dimensions, DPI, and thickness/interval ranges  |
+| `source_path`       | `str \| None`                  | Path of the `.lines` file this style was extracted from  |
+| `source_image_size` | `tuple[int, int] \| None`      | `(width, height)` of the embedded source image in pixels |
 
 `StyleMode = Literal["auto", "fast", "slow"]`: type alias for the `style_mode` parameter.
 
@@ -821,26 +821,26 @@ A transferable style extracted from a `.lines` document.
 
 MCP response from `get_document_info`.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `width_mm` | `float` | Document width in mm |
-| `height_mm` | `float` | Document height in mm |
-| `resolution` | `float` | DPI |
-| `units` | `str` | Measurement units (e.g. `"mm"`) |
-| `has_changes` | `bool` | Unsaved changes flag |
+| Field         | Type    | Description                     |
+| ------------- | ------- | ------------------------------- |
+| `width_mm`    | `float` | Document width in mm            |
+| `height_mm`   | `float` | Document height in mm           |
+| `resolution`  | `float` | DPI                             |
+| `units`       | `str`   | Measurement units (e.g. `"mm"`) |
+| `has_changes` | `bool`  | Unsaved changes flag            |
 
 ### `LayerNode`
 
 Recursive tree node from `get_layer_tree()`.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | `int` | Object ID for MCP calls |
-| `type` | `str` | `"document"`, `"group"`, `"layer"`, or `"fill"` |
-| `caption` | `str` | Display name |
-| `visible` | `bool` | Visibility state |
-| `fill_type` | `str \| None` | Fill algorithm name (only when `type == "fill"`) |
-| `children` | `list[LayerNode]` | Child nodes (empty for fills) |
+| Field       | Type              | Description                                      |
+| ----------- | ----------------- | ------------------------------------------------ |
+| `id`        | `int`             | Object ID for MCP calls                          |
+| `type`      | `str`             | `"document"`, `"group"`, `"layer"`, or `"fill"`  |
+| `caption`   | `str`             | Display name                                     |
+| `visible`   | `bool`            | Visibility state                                 |
+| `fill_type` | `str \| None`     | Fill algorithm name (only when `type == "fill"`) |
+| `children`  | `list[LayerNode]` | Child nodes (empty for fills)                    |
 
 Class method `LayerNode.from_dict(d)` constructs the tree from nested dicts returned by the server.
 
@@ -848,23 +848,23 @@ Class method `LayerNode.from_dict(d)` constructs the tree from nested dicts retu
 
 MCP response from `new_document`.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `status` | `str` | Status string (e.g. `"ok"`) |
-| `width` | `float` | Width in pixels |
-| `height` | `float` | Height in pixels |
-| `dpi` | `float` | Resolution |
-| `root_id` | `int` | Root node object ID (use as `parent_id` for `add_group`) |
+| Field     | Type    | Description                                              |
+| --------- | ------- | -------------------------------------------------------- |
+| `status`  | `str`   | Status string (e.g. `"ok"`)                              |
+| `width`   | `float` | Width in pixels                                          |
+| `height`  | `float` | Height in pixels                                         |
+| `dpi`     | `float` | Resolution                                               |
+| `root_id` | `int`   | Root node object ID (use as `parent_id` for `add_group`) |
 
 ### `RenderStatus`
 
 MCP response from `get_render_status`.
 
-| Field | Type | Description |
-|-------|------|-------------|
+| Field       | Type   | Description                                 |
+| ----------- | ------ | ------------------------------------------- |
 | `rendering` | `bool` | Whether the document is currently rendering |
 
----
+______________________________________________________________________
 
 ## Constants
 
@@ -893,32 +893,32 @@ Maps each fill type to its valid parameter names for `set_fill_params`. Derived 
 
 **Per-type additions:**
 
-| Fill type | Extra parameters |
-|-----------|-----------------|
-| `linear` | (base only) |
-| `wave` | `wave_height`, `wave_length`, `wave_fade`, `phase`, `curviness` |
-| `circular` | `x0`, `y0` |
-| `radial` | `x0`, `y0`, `r0`, `auto_distance`, `auto_randomize` |
-| `spiral` | `x0`, `y0`, `direction_ccw` |
+| Fill type  | Extra parameters                                                                        |
+| ---------- | --------------------------------------------------------------------------------------- |
+| `linear`   | (base only)                                                                             |
+| `wave`     | `wave_height`, `wave_length`, `wave_fade`, `phase`, `curviness`                         |
+| `circular` | `x0`, `y0`                                                                              |
+| `radial`   | `x0`, `y0`, `r0`, `auto_distance`, `auto_randomize`                                     |
+| `spiral`   | `x0`, `y0`, `direction_ccw`                                                             |
 | `scribble` | `scribble_length`, `curviness`, `variety`, `complexity`, `rotation`, `scribble_pattern` |
-| `halftone` | `cell_size`, `rotation`, `halftone_mode`, `rotation_mode`, `morphing`, `randomization` |
-| `handmade` | `mode`, `parity_mode`, `is_filled`, `expand_lines`, `averaging` |
-| `fractals` | `depth`, `kind` |
-| `trace` | `smoothness`, `clearing_level`, `detailing`, `color_mode` (no base params) |
+| `halftone` | `cell_size`, `rotation`, `halftone_mode`, `rotation_mode`, `morphing`, `randomization`  |
+| `handmade` | `mode`, `parity_mode`, `is_filled`, `expand_lines`, `averaging`                         |
+| `fractals` | `depth`, `kind`                                                                         |
+| `trace`    | `smoothness`, `clearing_level`, `detailing`, `color_mode` (no base params)              |
 
 ### Parameter name mapping (parser to MCP)
 
 The `.lines` XML uses different attribute names from the MCP server. The style engine handles this translation internally via `PARSER_TO_MCP_PARAMS`:
 
-| Parser field (XML) | MCP parameter | Notes |
-|--------------------|---------------|-------|
-| `interval` | `interval` | Line spacing, stored in points |
-| `angle` | `angle` | Degrees |
-| `multiplier` | `thickness` | Stroke width multiplier, stored in mm |
-| `thickness_min` | `thickness_min` | Min stroke width, stored in mm |
-| `smoothness` | `contrast` | Tone-mapping curve |
-| `uplimit` | `break_up` | Upper brightness threshold |
-| `downlimit` | `break_down` | Lower brightness threshold |
-| `dispersion` | `dispersion` | Random offset, stored in points |
+| Parser field (XML) | MCP parameter   | Notes                                 |
+| ------------------ | --------------- | ------------------------------------- |
+| `interval`         | `interval`      | Line spacing, stored in points        |
+| `angle`            | `angle`         | Degrees                               |
+| `multiplier`       | `thickness`     | Stroke width multiplier, stored in mm |
+| `thickness_min`    | `thickness_min` | Min stroke width, stored in mm        |
+| `smoothness`       | `contrast`      | Tone-mapping curve                    |
+| `uplimit`          | `break_up`      | Upper brightness threshold            |
+| `downlimit`        | `break_down`    | Lower brightness threshold            |
+| `dispersion`       | `dispersion`    | Random offset, stored in points       |
 
 Note: XML `thick_gap` has no MCP equivalent and is not settable via the API.

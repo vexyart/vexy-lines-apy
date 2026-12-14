@@ -345,9 +345,7 @@ def _assemble_plan(
             if fill.object_id is not None:
                 fill_records.append((fill.object_id, fill, layer.object_id))
 
-    fill_slugs = _dedupe(
-        [to_slug(descriptions.get(fid, "") or fill.params.fill_type) for fid, fill, _ in fill_records]
-    )
+    fill_slugs = _dedupe([to_slug(descriptions.get(fid, "") or fill.params.fill_type) for fid, fill, _ in fill_records])
     for (fid, fill, layer_id), slug in zip(fill_records, fill_slugs, strict=True):
         plan.fills.append(
             FillRename(

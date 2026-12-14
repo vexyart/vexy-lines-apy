@@ -110,15 +110,9 @@ def _parse_lines_color(value: str) -> tuple[str, tuple[int, int, int, int]] | No
         return None
     hex_part = value[1:]
     if len(hex_part) == _RGB_HEX_LEN:
-        r, g, b = (
-            int(hex_part[index : index + _HEX_BYTE_LEN], 16)
-            for index in range(0, _RGB_HEX_LEN, _HEX_BYTE_LEN)
-        )
+        r, g, b = (int(hex_part[index : index + _HEX_BYTE_LEN], 16) for index in range(0, _RGB_HEX_LEN, _HEX_BYTE_LEN))
         return "rgb", (255, r, g, b)
-    a, r, g, b = (
-        int(hex_part[index : index + _HEX_BYTE_LEN], 16)
-        for index in range(0, _ARGB_HEX_LEN, _HEX_BYTE_LEN)
-    )
+    a, r, g, b = (int(hex_part[index : index + _HEX_BYTE_LEN], 16) for index in range(0, _ARGB_HEX_LEN, _HEX_BYTE_LEN))
     return "argb", (a, r, g, b)
 
 

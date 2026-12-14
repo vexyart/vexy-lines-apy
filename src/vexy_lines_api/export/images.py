@@ -77,8 +77,11 @@ def process_images(
                         lines_dest = out_dir / f"{stem}.lines"
 
                     result = apply_style(
-                        client, current_style, path,
-                        relative=relative_style, style_mode=style_mode,
+                        client,
+                        current_style,
+                        path,
+                        relative=relative_style,
+                        style_mode=style_mode,
                         save_lines_to=str(lines_dest) if lines_dest is not None else None,
                     )
                     final_svg = result if isinstance(result, str) else result.decode()

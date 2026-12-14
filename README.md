@@ -204,83 +204,83 @@ Override the job folder location with the `VEXY_LINES_JOB_FOLDER` environment va
 
 ### Document
 
-| Method | Description |
-|---|---|
-| `new_document(width, height, dpi, source_image)` | Create a new document |
-| `open_document(path)` | Open a `.lines` file |
-| `save_document(path)` | Save (or Save As) |
-| `export_document(path, format, dpi)` | Export to svg/pdf/png/jpg/eps |
-| `get_document_info()` | Returns `DocumentInfo` |
+| Method                                           | Description                   |
+| ------------------------------------------------ | ----------------------------- |
+| `new_document(width, height, dpi, source_image)` | Create a new document         |
+| `open_document(path)`                            | Open a `.lines` file          |
+| `save_document(path)`                            | Save (or Save As)             |
+| `export_document(path, format, dpi)`             | Export to svg/pdf/png/jpg/eps |
+| `get_document_info()`                            | Returns `DocumentInfo`        |
 
 ### Structure
 
-| Method | Description |
-|---|---|
-| `get_layer_tree()` | Returns root `LayerNode` |
-| `add_group(parent_id, caption)` | Add a group |
-| `add_layer(group_id)` | Add a layer to a group |
-| `add_fill(layer_id, fill_type, color, params)` | Add a fill to a layer |
-| `delete_object(object_id)` | Delete any object |
+| Method                                         | Description              |
+| ---------------------------------------------- | ------------------------ |
+| `get_layer_tree()`                             | Returns root `LayerNode` |
+| `add_group(parent_id, caption)`                | Add a group              |
+| `add_layer(group_id)`                          | Add a layer to a group   |
+| `add_fill(layer_id, fill_type, color, params)` | Add a fill to a layer    |
+| `delete_object(object_id)`                     | Delete any object        |
 
 ### Fill parameters
 
-| Method | Description |
-|---|---|
-| `get_fill_params(fill_id)` | Get all params as a dict |
-| `set_fill_params(fill_id, **params)` | Set params by keyword |
-| `get_image_filters(fill_id)` | Get a fill's image-filter chain |
-| `set_image_filters(fill_id, filters)` | Replace a fill's image-filter chain |
-| `add_image_filter(fill_id, filter_type, params, index)` | Add one image filter |
-| `remove_image_filter(fill_id, index)` | Remove one image filter |
+| Method                                                  | Description                         |
+| ------------------------------------------------------- | ----------------------------------- |
+| `get_fill_params(fill_id)`                              | Get all params as a dict            |
+| `set_fill_params(fill_id, **params)`                    | Set params by keyword               |
+| `get_image_filters(fill_id)`                            | Get a fill's image-filter chain     |
+| `set_image_filters(fill_id, filters)`                   | Replace a fill's image-filter chain |
+| `add_image_filter(fill_id, filter_type, params, index)` | Add one image filter                |
+| `remove_image_filter(fill_id, index)`                   | Remove one image filter             |
 
 ### Visual
 
-| Method | Description |
-|---|---|
+| Method                                   | Description                  |
+| ---------------------------------------- | ---------------------------- |
 | `set_source_image(image_path, group_id)` | Set source image for a group |
-| `set_caption(object_id, caption)` | Rename an object |
-| `set_visible(object_id, visible)` | Toggle visibility |
-| `set_layer_mask(layer_id, paths, mode)` | Set SVG vector mask |
-| `get_layer_mask(layer_id)` | Get layer mask data |
-| `transform_layer(layer_id, ...)` | Translate, rotate, scale |
-| `set_layer_warp(layer_id, ...)` | Perspective warp corners |
+| `set_caption(object_id, caption)`        | Rename an object             |
+| `set_visible(object_id, visible)`        | Toggle visibility            |
+| `set_layer_mask(layer_id, paths, mode)`  | Set SVG vector mask          |
+| `get_layer_mask(layer_id)`               | Get layer mask data          |
+| `transform_layer(layer_id, ...)`         | Translate, rotate, scale     |
+| `set_layer_warp(layer_id, ...)`          | Perspective warp corners     |
 
 ### Control
 
-| Method | Description |
-|---|---|
-| `render()` | Render all layers and wait |
-| `render_all()` | Trigger render (no wait) |
+| Method                     | Description                 |
+| -------------------------- | --------------------------- |
+| `render()`                 | Render all layers and wait  |
+| `render_all()`             | Trigger render (no wait)    |
 | `wait_for_render(timeout)` | Poll until render completes |
-| `get_render_status()` | Returns `RenderStatus` |
-| `undo()` / `redo()` | Undo/redo last action |
-| `get_selection()` | Get selected objects |
-| `select_object(object_id)` | Select by ID |
+| `get_render_status()`      | Returns `RenderStatus`      |
+| `undo()` / `redo()`        | Undo/redo last action       |
+| `get_selection()`          | Get selected objects        |
+| `select_object(object_id)` | Select by ID                |
 
 ### Export shortcuts
 
-| Method | Returns |
-|---|---|
-| `export_svg(path, dpi)` | Resolved `Path` |
-| `export_pdf(path, dpi)` | Resolved `Path` |
-| `export_png(path, dpi)` | Resolved `Path` |
-| `export_jpeg(path, dpi)` | Resolved `Path` |
-| `export_eps(path, dpi)` | Resolved `Path` |
-| `svg()` | SVG content as `str` |
-| `svg_parsed()` | `svglab.Svg` object (requires `svglab`) |
+| Method                   | Returns                                 |
+| ------------------------ | --------------------------------------- |
+| `export_svg(path, dpi)`  | Resolved `Path`                         |
+| `export_pdf(path, dpi)`  | Resolved `Path`                         |
+| `export_png(path, dpi)`  | Resolved `Path`                         |
+| `export_jpeg(path, dpi)` | Resolved `Path`                         |
+| `export_eps(path, dpi)`  | Resolved `Path`                         |
+| `svg()`                  | SVG content as `str`                    |
+| `svg_parsed()`           | `svglab.Svg` object (requires `svglab`) |
 
 ### Style engine
 
-| Function | Description |
-|---|---|
-| `extract_style(path)` | Parse a `.lines` file into a `Style` |
-| `apply_style(client, style, source_image, dpi, save_lines_to)` | Apply style to an image, return SVG string. Optionally save the intermediate `.lines` file. |
-| `interpolate_style(a, b, t)` | Blend two styles at ratio `t` in [0, 1], including matching image filters |
-| `interpolate_lines(start, end, output, t)` | Write one intermediate `.lines` file between compatible documents, interpolating matching numeric XML attributes and native colours |
-| `render_interpolation_video(start, end, output, frames, fps)` | Render a full `.lines` interpolation timeline to MP4 |
-| `record_interpolation_screen(start, end, output, frames, fps, zoom_steps)` | Capture Vexy Lines window screenshots, optionally assembled to video |
-| `styles_compatible(a, b)` | Check if two styles can be interpolated |
-| `JobFolder(output_path, force)` | Persistent job folder for resumable exports |
+| Function                                                                   | Description                                                                                                                         |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `extract_style(path)`                                                      | Parse a `.lines` file into a `Style`                                                                                                |
+| `apply_style(client, style, source_image, dpi, save_lines_to)`             | Apply style to an image, return SVG string. Optionally save the intermediate `.lines` file.                                         |
+| `interpolate_style(a, b, t)`                                               | Blend two styles at ratio `t` in [0, 1], including matching image filters                                                           |
+| `interpolate_lines(start, end, output, t)`                                 | Write one intermediate `.lines` file between compatible documents, interpolating matching numeric XML attributes and native colours |
+| `render_interpolation_video(start, end, output, frames, fps)`              | Render a full `.lines` interpolation timeline to MP4                                                                                |
+| `record_interpolation_screen(start, end, output, frames, fps, zoom_steps)` | Capture Vexy Lines window screenshots, optionally assembled to video                                                                |
+| `styles_compatible(a, b)`                                                  | Check if two styles can be interpolated                                                                                             |
+| `JobFolder(output_path, force)`                                            | Persistent job folder for resumable exports                                                                                         |
 
 ### Types
 
